@@ -1,0 +1,15 @@
+erDiagram
+    PREDICTION_HISTORY {
+        bigserial id PK
+        varchar aerolinea "NOT NULL, INDEX"
+        varchar origen "NOT NULL, INDEX"
+        varchar destino "NOT NULL, INDEX"
+        varchar fecha_partida
+        double distancia_km
+        integer prediccion "NOT NULL, INDEX"
+        varchar prevision
+        double probabilidad "NOT NULL"
+        double confianza
+        timestamp fecha_prediccion "NOT NULL, DEFAULT CURRENT_TIMESTAMP, INDEX"
+        varchar batch_id "INDEX"
+    }

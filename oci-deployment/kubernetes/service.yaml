@@ -1,0 +1,44 @@
+# ============================================================================
+# KUBERNETES SERVICES - FLIGHTONTIME
+# ============================================================================
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: flightontime-backend
+  namespace: flightontime
+spec:
+  selector:
+    app: flightontime-backend
+  ports:
+  - port: 8080
+    targetPort: 8080
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flightontime-ml-service
+  namespace: flightontime
+spec:
+  selector:
+    app: flightontime-ml-service
+  ports:
+  - port: 8001
+    targetPort: 8001
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flightontime-frontend
+  namespace: flightontime
+spec:
+  selector:
+    app: flightontime-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer

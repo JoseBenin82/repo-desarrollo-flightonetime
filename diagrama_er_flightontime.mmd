@@ -1,0 +1,27 @@
+erDiagram
+    PREDICTION_HISTORY {
+        bigserial id PK "ID único autoincremental"
+        varchar_50 aerolinea "Código de aerolínea (IATA)"
+        varchar_3 origen "Código IATA aeropuerto origen"
+        varchar_3 destino "Código IATA aeropuerto destino"
+        varchar_50 fecha_partida "Fecha y hora de partida (ISO-8601)"
+        double_precision distancia_km "Distancia del vuelo en km"
+        integer prediccion "0 = Puntual, 1 = Retrasado"
+        varchar_50 prevision "Texto descriptivo de la predicción"
+        double_precision probabilidad "Probabilidad de retraso (0.0-1.0)"
+        double_precision confianza "Nivel de confianza (0.0-1.0)"
+        timestamp fecha_prediccion "Timestamp de creación"
+        varchar_100 batch_id "ID del lote (batch processing)"
+    }
+
+    %% Índices
+    PREDICTION_HISTORY ||--o{ IDX_FECHA_PREDICCION : "idx_prediction_history_fecha_prediccion"
+    PREDICTION_HISTORY ||--o{ IDX_AEROLINEA : "idx_prediction_history_aerolinea"
+    PREDICTION_HISTORY ||--o{ IDX_ORIGEN : "idx_prediction_history_origen"
+    PREDICTION_HISTORY ||--o{ IDX_DESTINO : "idx_prediction_history_destino"
+    PREDICTION_HISTORY ||--o{ IDX_PREDICCION : "idx_prediction_history_prediccion"
+    PREDICTION_HISTORY ||--o{ IDX_BATCH_ID : "idx_prediction_history_batch_id"
+
+    %% Notas sobre relaciones conceptuales
+    %% La tabla almacena predicciones que pueden agruparse por batch_id
+    %% Los códigos de aerolínea y aeropuertos son referencias externas a códigos IATA estándar

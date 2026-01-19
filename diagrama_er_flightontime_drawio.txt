@@ -1,0 +1,63 @@
+# Diagrama ER - FlightOnTime Database
+# Para importar en Draw.io: Archivo > Importar desde > Texto
+
+## Entidad: PREDICTION_HISTORY
+### Descripción: Historial de todas las predicciones realizadas por el sistema
+
+### Atributos:
+- **id** (BIGSERIAL, PK, NOT NULL, AUTO INCREMENT)
+  - Descripción: ID único autoincremental
+  
+- **aerolinea** (VARCHAR(50), NOT NULL, INDEXED)
+  - Descripción: Código IATA de aerolínea (ej: DL, AA, UA, WN)
+  - Índice: idx_prediction_history_aerolinea
+  
+- **origen** (VARCHAR(3), NOT NULL, INDEXED)
+  - Descripción: Código IATA del aeropuerto de origen (3 letras, ej: ATL, JFK, LAX)
+  - Índice: idx_prediction_history_origen
+  
+- **destino** (VARCHAR(3), NOT NULL, INDEXED)
+  - Descripción: Código IATA del aeropuerto de destino (3 letras, ej: LAX, MIA, ORD)
+  - Índice: idx_prediction_history_destino
+  
+- **fecha_partida** (VARCHAR(50), NULLABLE)
+  - Descripción: Fecha y hora de partida del vuelo en formato ISO-8601 (ej: 2026-01-14T16:05:00)
+  
+- **distancia_km** (DOUBLE PRECISION, NULLABLE)
+  - Descripción: Distancia del vuelo en kilómetros (calculada automáticamente)
+  
+- **prediccion** (INTEGER, NOT NULL, INDEXED)
+  - Descripción: Predicción numérica - 0 = Puntual, 1 = Retrasado
+  - Índice: idx_prediction_history_prediccion
+  
+- **prevision** (VARCHAR(50), NULLABLE)
+  - Descripción: Texto descriptivo de la predicción (ej: "Puntual", "Retrasado")
+  
+- **probabilidad** (DOUBLE PRECISION, NOT NULL)
+  - Descripción: Probabilidad de retraso (rango: 0.0 a 1.0)
+  
+- **confianza** (DOUBLE PRECISION, NULLABLE)
+  - Descripción: Nivel de confianza de la predicción (rango: 0.0 a 1.0)
+  
+- **fecha_prediccion** (TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP, INDEXED)
+  - Descripción: Timestamp de cuando se realizó la predicción
+  - Índice: idx_prediction_history_fecha_prediccion
+  
+- **batch_id** (VARCHAR(100), NULLABLE, INDEXED)
+  - Descripción: ID único del lote (batch) para agrupar predicciones procesadas juntas
+  - Índice: idx_prediction_history_batch_id
+
+### Índices:
+1. idx_prediction_history_fecha_prediccion (fecha_prediccion)
+2. idx_prediction_history_aerolinea (aerolinea)
+3. idx_prediction_history_origen (origen)
+4. idx_prediction_history_destino (destino)
+5. idx_prediction_history_prediccion (prediccion)
+6. idx_prediction_history_batch_id (batch_id)
+
+### Notas:
+- La tabla almacena el historial completo de todas las predicciones realizadas
+- Las predicciones pueden agruparse por batch_id para procesamiento por lotes
+- Los códigos de aerolínea y aeropuertos siguen el estándar IATA
+- La fecha_prediccion se establece automáticamente al crear el registro
+- La prevision se genera automáticamente basada en el valor de prediccion

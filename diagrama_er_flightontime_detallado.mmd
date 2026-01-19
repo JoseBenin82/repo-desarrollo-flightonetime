@@ -1,0 +1,47 @@
+erDiagram
+    PREDICTION_HISTORY {
+        bigserial id PK "PRIMARY KEY, AUTO INCREMENT"
+        varchar_50 aerolinea NOT_NULL "Código IATA de aerolínea"
+        varchar_3 origen NOT_NULL "Código IATA aeropuerto origen (3 letras)"
+        varchar_3 destino NOT_NULL "Código IATA aeropuerto destino (3 letras)"
+        varchar_50 fecha_partida NULLABLE "Fecha/hora partida (ISO-8601)"
+        double_precision distancia_km NULLABLE "Distancia en kilómetros"
+        integer prediccion NOT_NULL "0=Puntual, 1=Retrasado"
+        varchar_50 prevision NULLABLE "Texto descriptivo"
+        double_precision probabilidad NOT_NULL "Probabilidad retraso (0.0-1.0)"
+        double_precision confianza NULLABLE "Nivel confianza (0.0-1.0)"
+        timestamp fecha_prediccion NOT_NULL "Timestamp creación (DEFAULT CURRENT_TIMESTAMP)"
+        varchar_100 batch_id NULLABLE "ID lote para agrupación"
+    }
+
+    %% Índices secundarios
+    IDX_FECHA_PREDICCION {
+        timestamp fecha_prediccion INDEX
+    }
+    
+    IDX_AEROLINEA {
+        varchar_50 aerolinea INDEX
+    }
+    
+    IDX_ORIGEN {
+        varchar_3 origen INDEX
+    }
+    
+    IDX_DESTINO {
+        varchar_3 destino INDEX
+    }
+    
+    IDX_PREDICCION {
+        integer prediccion INDEX
+    }
+    
+    IDX_BATCH_ID {
+        varchar_100 batch_id INDEX
+    }
+
+    PREDICTION_HISTORY ||--o{ IDX_FECHA_PREDICCION : "indexed_by"
+    PREDICTION_HISTORY ||--o{ IDX_AEROLINEA : "indexed_by"
+    PREDICTION_HISTORY ||--o{ IDX_ORIGEN : "indexed_by"
+    PREDICTION_HISTORY ||--o{ IDX_DESTINO : "indexed_by"
+    PREDICTION_HISTORY ||--o{ IDX_PREDICCION : "indexed_by"
+    PREDICTION_HISTORY ||--o{ IDX_BATCH_ID : "indexed_by"

@@ -1,0 +1,53 @@
+# Configuración de Cursor para FlightOnTime
+
+## Modelos Recomendados
+
+### Modelo Principal (Chat y Completado)
+- **Claude Sonnet 4.5** (recomendado) o **Claude Sonnet 4**
+- Alternativa: **GPT-4 Turbo** si Claude no está disponible
+
+### Modelo para Tareas Específicas
+
+#### Para Debugging y Análisis de Errores:
+- Claude Sonnet 4.5 (mejor para identificar y corregir errores de JavaScript)
+
+#### Para Refactorización:
+- Claude Sonnet 4.5 (excelente para reestructurar código, IIFE, namespaces)
+
+#### Para Generación de Código Nuevo:
+- Claude Sonnet 4.5 o GPT-4 Turbo (ambos funcionan bien)
+
+## Contexto del Proyecto
+
+Este es un proyecto de predicción de puntualidad de vuelos con:
+- **Frontend**: HTML, CSS, JavaScript (vanilla)
+- **Backend**: Java Spring Boot
+- **ML Service**: Python (scikit-learn)
+- **Base de Datos**: PostgreSQL
+- **Contenedores**: Docker Compose
+
+## Convenciones de Código
+
+### JavaScript
+- Usar IIFE para aislar código cuando sea necesario
+- Verificar siempre la existencia de elementos DOM antes de acceder
+- Usar `const` y `let` en lugar de `var`
+- Comentarios en español para documentación
+
+### Estructura de Archivos
+- `frontend/`: Archivos del frontend (HTML, CSS, JS)
+- `backend/`: Código Java Spring Boot
+- `ml-service/`: Servicio de machine learning en Python
+
+## Notas Importantes
+
+1. **app.js** está envuelto en una IIFE que verifica si estamos en `index.html` antes de ejecutar
+2. **batch.html** NO debe cargar `app.js` directamente
+3. Todas las funciones deben verificar la existencia de elementos DOM antes de acceder
+
+## Preferencias de Código
+
+- Preferir soluciones robustas con múltiples verificaciones
+- Usar try-catch para manejo de errores
+- Documentar funciones complejas
+- Mantener compatibilidad con navegadores modernos
